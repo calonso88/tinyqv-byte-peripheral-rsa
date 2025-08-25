@@ -61,6 +61,6 @@ module rsa_unit #(parameter int WIDTH = 8) (rstb, clk, ena, clear, P, E, M, Cons
   register_crypt #(.WIDTH(WIDTH+2)) reg_crypt (.ena(ena), .rstb(rstb), .clk(clk), .clear(1'b1), .load(eoc), .R_i(R_i), .C_ex(C_ex));
 
   // Assign unused signals
-  wire _unused = &{C_ex[9:8], 1'b0}
+   wire _unused = &{C_ex[9:8], 1'b0};
 
 endmodule

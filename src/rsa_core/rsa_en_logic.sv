@@ -20,7 +20,7 @@
 
   // End of convertion (encryption from rsa_unit)
   input logic eoc_rsa;
-  // IRQ (for GPIO and SPI)
+  // IRQ
   output logic irq;
 
   // FSM states type
