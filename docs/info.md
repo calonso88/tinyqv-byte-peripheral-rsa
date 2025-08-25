@@ -35,8 +35,8 @@ The design implements modular exponentiation (https://en.wikipedia.org/wiki/Modu
 | 0x03    | Key Exponent    | R/W    | Key - Exponent                                                      |
 | 0x04    | Key Modulus     | R/W    | Key - Modulus                                                       |
 | 0x05    | Montgomery Const| R/W    | Montgomery Constant                                                 |
-| 0x07    | Encrypted Data  | RO     | Encrypted Data - Data after encryption process                      |
-| 0x06    | Status          | RO     | Status of encryption process                                        |
+| 0x06    | Encrypted Data  | RO     | Encrypted Data - Data after encryption process                      |
+| 0x07    | Status          | RO     | Status of encryption process                                        |
 
 
 ## Command Register
