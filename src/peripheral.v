@@ -111,7 +111,7 @@ module tqvp_alonso_rsa (
   wire ena_rsa, clear_rsa, eoc_rsa;
 
   // RSA core controller
-  rsa_en_logic rsa_en_logic_i (.rstb(rst_n), .clk(clk), .ena(1'b1), .gpio_start(1'b0), .spi_start(cmd_reg[0]), .gpio_stop(1'b0), .spi_stop(cmd_reg[1]),
+  rsa_en_logic rsa_en_logic_i (.rstb(rst_n), .clk(clk), .ena(1'b1), .start(cmd_reg[0]), .stop(cmd_reg[1]),
                                .en_rsa(ena_rsa), .clear_rsa(clear_rsa), .eoc_rsa(eoc_rsa), .irq(encrypt_status[0]));
 
   // RSA Instance

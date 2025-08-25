@@ -19,6 +19,7 @@ module mmm_unit #(parameter int WIDTH = 4) (rstb, clk, ena, clear, ld_a, ld_r, l
   output logic [WIDTH-1:0] R;
 
   logic [WIDTH-1:0] MB;
+  logic co;
 
   logic A_bit;
   logic [WIDTH-1:0] reg_rji;
@@ -27,7 +28,7 @@ module mmm_unit #(parameter int WIDTH = 4) (rstb, clk, ena, clear, ld_a, ld_r, l
   logic [WIDTH-1:0] rjo;
   logic [WIDTH-1:0] R_i;
 
-  ripple_carry_adder #(.WIDTH(WIDTH)) adder1 (.a(B), .b(M), .ci(1'b0), .sum(MB), .co());
+  ripple_carry_adder #(.WIDTH(WIDTH)) adder1 (.a(B), .b(M), .ci(1'b0), .sum(MB), .co(co));
 
   generate
     for (genvar j=0; j<=(WIDTH-1); j++) begin : processing_elements_array_loop
@@ -46,5 +47,8 @@ module mmm_unit #(parameter int WIDTH = 4) (rstb, clk, ena, clear, ld_a, ld_r, l
   shiftreg3 #(.WIDTH(WIDTH)) shiftreg_result  (.ena(ena), .rstb(rstb), .clk(clk), .clear(clear), .load(ld_r), .lock(lock), .reg_rji(reg_rji), .A(A), .R_i(R_i));
 
   assign R = R_i;
+
+  // Assign unused signals
+  wire _unused = &{co, 1'b0};
 
 endmodule

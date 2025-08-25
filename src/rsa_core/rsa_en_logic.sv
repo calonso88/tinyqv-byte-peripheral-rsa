@@ -3,20 +3,16 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
- module rsa_en_logic (rstb, clk, ena, gpio_start, spi_start, gpio_stop, spi_stop, en_rsa, clear_rsa, eoc_rsa, irq);
+ module rsa_en_logic (rstb, clk, ena, start, stop, en_rsa, clear_rsa, eoc_rsa, irq);
 
   // Inputs
   input logic rstb;
   input logic clk;
   input logic ena;
 
-  // GPIO
-  input logic gpio_start;
-  input logic gpio_stop;
-
-  // SPI cmd
-  input logic spi_start;
-  input logic spi_stop;
+  // Start/Stop
+  input logic start;
+  input logic stop;
 
   // Control outputs for rsa_unit
   output logic en_rsa;
@@ -36,6 +32,8 @@
   rsa_fsm_state state, next_state;
 
   // Auxiliar logic
+  logic start_d;
+  logic stop_d;
   logic start_comb;
   logic stop_comb;
   logic en_rsa_i;
@@ -43,14 +41,27 @@
   logic irq_i;
   logic irq_reg;
 
-  // Combine both GPIO and SPI
-  assign start_comb = gpio_start | spi_start;
-  assign stop_comb = gpio_stop | spi_stop;
-
   // Outputs
   assign en_rsa = en_rsa_i;
   assign clear_rsa = clear_rsa_i;
   assign irq = irq_reg;
+
+  // Delay for rising edge detector - start and stop
+  always_ff @(negedge(rstb) or posedge(clk)) begin
+    if (!rstb) begin
+      start_d <= 1'b0;
+      stop_d  <= 1'b0;
+    end else begin
+      if (ena == 1'b1) begin
+        start_d <= start;
+        stop_d  <= stop;
+      end
+    end
+  end
+
+  // Rising edge detector - start and stop
+  assign start_comb = start & !start_d;
+  assign stop_comb  = stop  & !stop_d;
 
   // Register irq
   always_ff @(negedge(rstb) or posedge(clk)) begin
