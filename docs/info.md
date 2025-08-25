@@ -47,7 +47,7 @@ The design implements modular exponentiation (https://en.wikipedia.org/wiki/Modu
 | 1               | Stop RSA encryption process - Write 1'b1 to stop(*)   |
 | 3 - 7           | Not applicable                                        |
 
-Both registers feed a rising edge detection circuit.
+(*)Both registers feed a rising edge detection circuit.
 In order to start a new encryption process once the current process is done, it is required to write the value 1'b0 followed by a 1'b1 on bit index 0 of the Command register.
 
 ## Status Register
@@ -57,7 +57,7 @@ In order to start a new encryption process once the current process is done, it 
 | 0               | Encprytion completed(*) |
 | 1 - 7           | Return '0 |
 
-Once the encryption process is completed, the bit 0 will be 1'b1. The status remains 1'b1 until a new encryption process is started through the Command register.
+(*)Once the encryption process is completed, the bit 0 will be 1'b1. The status remains 1'b1 until a new encryption process is started through the Command register.
 
 
 ## How to test
