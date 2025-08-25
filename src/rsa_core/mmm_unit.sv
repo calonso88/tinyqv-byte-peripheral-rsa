@@ -19,7 +19,8 @@ module mmm_unit #(parameter int WIDTH = 4) (rstb, clk, ena, clear, ld_a, ld_r, l
   output logic [WIDTH-1:0] R;
 
   logic [WIDTH-1:0] MB;
-  logic co;
+  logic co_adder1;
+  logic co_adder2;
 
   logic A_bit;
   logic [WIDTH-1:0] reg_rji;
@@ -28,7 +29,7 @@ module mmm_unit #(parameter int WIDTH = 4) (rstb, clk, ena, clear, ld_a, ld_r, l
   logic [WIDTH-1:0] rjo;
   logic [WIDTH-1:0] R_i;
 
-  ripple_carry_adder #(.WIDTH(WIDTH)) adder1 (.a(B), .b(M), .ci(1'b0), .sum(MB), .co(co));
+  ripple_carry_adder #(.WIDTH(WIDTH)) adder1 (.a(B), .b(M), .ci(1'b0), .sum(MB), .co(co_adder1));
 
   generate
     for (genvar j=0; j<=(WIDTH-1); j++) begin : processing_elements_array_loop
@@ -40,7 +41,7 @@ module mmm_unit #(parameter int WIDTH = 4) (rstb, clk, ena, clear, ld_a, ld_r, l
     end
   endgenerate
 
-  ripple_carry_adder #(.WIDTH(WIDTH)) adder2 (.a(reg_rji), .b(mux_out), .ci(1'b0), .sum(rjo), .co());
+  ripple_carry_adder #(.WIDTH(WIDTH)) adder2 (.a(reg_rji), .b(mux_out), .ci(1'b0), .sum(rjo), .co(co_adder2));
 
   shiftreg1 #(.WIDTH(WIDTH)) shiftreg_A_aux   (.ena(ena), .rstb(rstb), .clk(clk), .clear(clear), .load(ld_a), .A(A), .A_bit(A_bit));
   shiftreg2 #(.WIDTH(WIDTH)) shiftreg_reg_rji (.ena(ena), .rstb(rstb), .clk(clk), .clear(clear), .load(ld_a), .rjo(rjo), .reg_rji(reg_rji));
@@ -49,6 +50,6 @@ module mmm_unit #(parameter int WIDTH = 4) (rstb, clk, ena, clear, ld_a, ld_r, l
   assign R = R_i;
 
   // Assign unused signals
-  wire _unused = &{co, 1'b0};
+  wire _unused = &{co_adder1, co_adder2, 1'b0};
 
 endmodule
